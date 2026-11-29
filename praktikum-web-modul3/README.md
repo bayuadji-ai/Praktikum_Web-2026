@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BacaKampus — Katalog Perpustakaan Mini
 
-## Getting Started
+Project praktikum **Modul 3: Pengenalan Next.js 16 & App Router**, berisi katalog
+buku perpustakaan mini dengan Root Layout, Nested Layout, Dynamic Route, dan
+Client Component.
 
-First, run the development server:
+## Identitas
+
+|             |                           |
+| ----------- | ------------------------- |
+| Nama        | Bayu Adji Prakoso         |
+| NPM         | 243040040                 |
+| Kelas       | D                         |
+| Mata Kuliah | IF21W0508 — Praktikum Web |
+
+## Teknologi
+
+- Next.js (App Router) + JavaScript
+- React
+- Tailwind CSS
+- ESLint
+
+## Menjalankan Project
+
+Prasyarat: Node.js versi 20.9 atau lebih baru.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000` di browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Daftar Halaman
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Alamat          | File                    | Keterangan                                    |
+| --------------- | ----------------------- | --------------------------------------------- |
+| `/`             | `app/page.js`           | Beranda dan buku rekomendasi                  |
+| `/buku`         | `app/buku/page.js`      | Katalog buku dengan filter kategori           |
+| `/buku/[id]`    | `app/buku/[id]/page.js` | Detail buku (Dynamic Route)                   |
+| `/tentang`      | `app/tentang/page.js`   | Informasi perpustakaan                        |
+| `/kontak`       | `app/kontak/page.js`    | Jam layanan dan kontak pustakawan (Latihan 1) |
+| (tidak dikenal) | `app/not-found.js`      | Halaman 404 khusus                            |
 
-## Learn More
+## Struktur Folder
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+├── layout.js            # Root Layout (Navbar + footer)
+├── page.js              # Beranda
+├── not-found.js         # Halaman 404
+├── tentang/page.js
+├── kontak/page.js       # Latihan 1
+└── buku/
+    ├── layout.js        # Nested Layout (banner info peminjaman)
+    ├── page.js          # Katalog (Server Component)
+    └── [id]/page.js     # Detail buku
+components/
+├── Navbar.jsx           # Client Component, Active Link (usePathname)
+├── FilterBuku.jsx       # Client Component, filter kategori (Latihan 2)
+└── TombolSimpan.jsx     # Client Component, tombol simpan
+data/
+└── buku.js              # Data buku
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pekerjaan Praktikum
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Latihan 1:** halaman `/kontak`, menu Kontak di Navbar memakai `<Link>`, dan
+  pengujian halaman 404 lewat `/buku/tidak-ada`.
+- **Latihan 2:** komponen `FilterBuku` (`'use client'` dan `useState`) untuk
+  menyaring buku berdasarkan kategori. `app/buku/page.js` tetap menjadi
+  Server Component dan mengirim data lewat props.
 
-## Deploy on Vercel
+## Catatan
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `'use client'` hanya dipasang di komponen yang butuh interaksi (`Navbar`,
+  `FilterBuku`, `TombolSimpan`).
+- Pada Dynamic Route, `params` diambil dengan `await params`, dan `notFound()`
+  dipanggil jika buku tidak ditemukan.
