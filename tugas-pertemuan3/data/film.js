@@ -81,7 +81,7 @@ export const daftarFilm = [
     warna: ["#0c4a6e", "#a16207"],
     poster: "/posters/catch-me-if-you-can.jpg",
     sinopsis:
-      "Di sekolah asrama putra Welton yang disiplin dan konservatif, guru sastra baru bernama John Keating mengajak murid-muridnya melihat puisi dan hidup dengan cara berbeda. Terinspirasi olehnya, sekelompok murid menghidupkan kembali sebuah klub rahasia, namun keberanian mereka berbenturan dengan harapan orang tua dan aturan sekolah.",
+      "Frank Abagnale Jr. masih remaja ketika ia mulai memalsukan cek dan berpura-pura menjadi pilot maskapai, dokter, hingga pengacara. Agen FBI Carl Hanratty terus memburunya ke berbagai negara, dan lambat laun kejar-kejaran itu berubah menjadi hubungan yang rumit antara pemburu dan buruannya.",
   },
   {
     id: "american-psycho",
