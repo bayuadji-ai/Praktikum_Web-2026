@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+body {
+  background-color: #faf9f6;
+  color: #171717;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.sembunyi-scrollbar {
+  scrollbar-width: none;
+}
+.sembunyi-scrollbar::-webkit-scrollbar {
+  display: none;
+}
