@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Marquee — Katalog Film
 
-## Getting Started
+Tugas Terstruktur **Modul 3: Pengenalan Next.js 16 & App Router**. Marquee adalah
+katalog film bergaya majalah dengan halaman daftar yang bisa difilter berdasarkan
+genre dan halaman detail untuk tiap film.
 
-First, run the development server:
+## Identitas
+
+|             |                           |
+| ----------- | ------------------------- |
+| Nama        | Bayu Adji Prakoso         |
+| NPM         | 243040040                 |
+| Kelas       | D                         |
+| Mata Kuliah | IF21W0508 — Praktikum Web |
+
+## Teknologi
+
+- Next.js (App Router) + JavaScript
+- React
+- Tailwind CSS
+- `next/image` dan `next/font` (Playfair Display)
+
+## Menjalankan Project
+
+Prasyarat: Node.js versi 20.9 atau lebih baru dan koneksi internet saat pertama
+kali dijalankan (untuk mengambil font dari Google Fonts).
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka `http://localhost:3000` di browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Daftar Halaman
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Alamat          | File                    | Keterangan                                         |
+| --------------- | ----------------------- | -------------------------------------------------- |
+| `/`             | `app/page.js`           | Beranda: film unggulan dan baris film per kategori |
+| `/film`         | `app/film/page.js`      | Daftar film dengan filter genre                    |
+| `/film/[id]`    | `app/film/[id]/page.js` | Detail film (Dynamic Route)                        |
+| `/tentang`      | `app/tentang/page.js`   | Tentang aplikasi                                   |
+| `/kontak`       | `app/kontak/page.js`    | Informasi kontak                                   |
+| (tidak dikenal) | `app/not-found.js`      | Halaman 404 khusus                                 |
 
-## Learn More
+## Struktur Folder
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+├── layout.js            # Root Layout (Navbar + footer)
+├── page.js              # Beranda
+├── not-found.js         # Halaman 404
+├── tentang/page.js      # Halaman statis
+├── kontak/page.js       # Halaman statis
+└── film/
+    ├── layout.js        # Nested Layout (banner koleksi film)
+    ├── page.js          # Daftar film (Server Component)
+    └── [id]/page.js     # Detail film (Dynamic Route)
+components/
+├── Navbar.jsx           # Client Component, Active Link (usePathname)
+├── FilterGenre.jsx      # Client Component, filter genre (useState)
+├── TombolFavorit.jsx    # Client Component, tombol daftar saya
+├── KartuFilm.jsx        # Kartu poster film
+├── BarisFilm.jsx        # Baris film yang bisa digeser
+└── Poster.jsx           # Poster film (gambar, atau gradien jika tidak ada)
+data/
+└── film.js              # Data film
+public/
+└── posters/             # File poster, nama file = id film
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Pemenuhan Syarat Tugas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Syarat                                                                | Implementasi                                |
+| --------------------------------------------------------------------- | ------------------------------------------- |
+| Root Layout + Active Link (`usePathname`)                             | `app/layout.js` dan `components/Navbar.jsx` |
+| Minimal 3 halaman statis                                              | Beranda, Tentang, Kontak                    |
+| 1 Nested Layout                                                       | `app/film/layout.js`                        |
+| 1 Dynamic Route `[id]/page.js` dengan `await params` dan `notFound()` | `app/film/[id]/page.js`                     |
+| `not-found.js`                                                        | `app/not-found.js`                          |
+| Minimal 1 Client Component (`'use client'`)                           | `Navbar`, `FilterGenre`, `TombolFavorit`    |
 
-## Deploy on Vercel
+## Data dan Poster
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Seluruh data film disimpan di `data/film.js` dalam bentuk array objek.
+  Field `genre` berupa array sehingga satu film bisa memiliki beberapa genre.
+- Poster disimpan di `public/posters/` dengan nama file sama persis dengan `id`
+  film (contoh: `interstellar.jpg`). Film tanpa poster otomatis menampilkan
+  gradien warna dan emoji.
+- Sumber poster: ISI SUMBER POSTER (misal TMDB atau Wikipedia).
+- Data tahun, durasi, dan rating bersifat referensi dan dimasukkan secara manual.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Catatan
+
+- `'use client'` hanya dipasang pada komponen yang membutuhkan interaksi.
+  `app/film/page.js` tetap Server Component dan mengirim data ke `FilterGenre`
+  lewat props.
+- Pada halaman detail, `params` diambil dengan `await params`, dan `notFound()`
+  dipanggil jika id film tidak ditemukan.
