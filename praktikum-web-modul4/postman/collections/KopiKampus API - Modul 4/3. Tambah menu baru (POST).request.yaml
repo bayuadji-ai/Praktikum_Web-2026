@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{baseUrl}}/api/menu"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "nama": "Matcha Latte",
+      "kategori": "Non-Kopi",
+      "harga": 24000
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", function () { pm.response.to.have.status(201); });
+      pm.test("ID baru = 4", function () { pm.expect(pm.response.json().data.id).to.eql(4); });
+    language: text/javascript
+order: 3000

@@ -1,0 +1,13 @@
+$kind: http-request
+name: 2. Cari menu latte (GET ?cari=latte)
+url: "{{baseUrl}}/api/menu?cari=latte"
+method: GET
+queryParams:
+  cari: latte
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", function () { pm.response.to.have.status(200); });
+      pm.test("Ada 1 hasil", function () { pm.expect(pm.response.json().total).to.eql(1); });
+    language: text/javascript
+order: 2000
