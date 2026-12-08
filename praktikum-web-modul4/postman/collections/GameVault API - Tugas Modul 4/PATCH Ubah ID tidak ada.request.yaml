@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:3000/api/koleksi/3
+method: PATCH
+order: 9000

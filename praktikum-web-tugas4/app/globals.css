@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-display: var(--font-chakra), system-ui, sans-serif;
+
+  --color-deck: #d9dce1; /* latar: abu aluminium */
+  --color-panel: #eef0f2; /* permukaan panel */
+  --color-ink: #16181d; /* teks & elemen utama */
+  --color-muted: #555a62; /* teks sekunder */
+  --color-line: #c3c7ce; /* garis/border */
+  --color-signal: #ff5a1f; /* aksen oranye sinyal */
+  --color-done: #2e8f57; /* hijau "tamat" */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+}
+
+/* Sudut terpotong ala HUD game, dipakai hanya di tombol utama */
+.chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

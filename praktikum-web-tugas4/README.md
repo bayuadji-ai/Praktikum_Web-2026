@@ -1,36 +1,173 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# GameVault
 
-## Getting Started
+Aplikasi web untuk mengelola koleksi game pribadi, dibuat dengan **Next.js 16 (App Router)** sebagai Tugas Terstruktur Modul 4 Praktikum Web: _Data Fetching & Route Handlers (API)_.
 
-First, run the development server:
+GameVault punya dua bagian utama:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Koleksi**: mencatat game milik sendiri (judul, genre, platform, status, skor, gambar sampul). Datanya dikelola lewat API buatan sendiri di `/api/koleksi`.
+- **Jelajah**: menampilkan game PC gratis terpopuler dari API publik [FreeToGame](https://www.freetogame.com/api-doc), lengkap dengan halaman detail tiap game.
+
+## Identitas
+
+|             |                                          |
+| ----------- | ---------------------------------------- |
+| Nama        | Bayu Adji Prakoso                        |
+| NPM         | 243040040                                |
+| Mata Kuliah | IF21W0508 – Praktikum Web                |
+| Modul       | 4 – Data Fetching & Route Handlers (API) |
+
+## Fitur
+
+**Halaman Koleksi (`/`)** – Client Component
+
+- Menampilkan koleksi game dalam bentuk kartu, dengan statistik jumlah game per status.
+- Menambah game baru lewat form (POST).
+- Mencari judul dan memfilter berdasarkan status (Wishlist, Dimainkan, Tamat).
+- Mengubah status dan skor langsung dari kartu (PATCH).
+- Menghapus game dengan konfirmasi (DELETE).
+- Game tanpa gambar otomatis menampilkan inisial judul sebagai sampul.
+
+**Halaman Jelajah (`/jelajah`)** – Server Component
+
+- Mengambil daftar game populer dari API publik FreeToGame dengan `async/await`.
+- Dilengkapi `loading.js` (tampilan saat memuat) dan `error.js` (tampilan saat gagal).
+
+**Halaman Detail (`/jelajah/[id]`)** – Server Component
+
+- Menampilkan detail satu game: deskripsi, developer, screenshot, dan spesifikasi minimum PC.
+- ID yang tidak valid atau tidak terdaftar menampilkan halaman 404 melalui `notFound()`.
+
+## Teknologi
+
+- Next.js 16 (App Router, Turbopack)
+- React
+- Tailwind CSS v4
+- API publik FreeToGame
+- Postman (pengujian endpoint)
+
+## Struktur Folder
+
+```
+praktikum-web-tugas4/
+├── lib/
+│   └── koleksiStore.js            # Penyimpanan data koleksi di memori server
+└── app/
+    ├── layout.js                  # Navbar dan font untuk semua halaman
+    ├── page.js                    # Halaman Koleksi
+    ├── globals.css                # Warna dan pengaturan dasar Tailwind
+    ├── components/
+    │   ├── KoleksiGameClient.js   # Antarmuka koleksi (Client Component)
+    │   └── NavLink.js             # Penanda menu aktif di navbar
+    ├── jelajah/
+    │   ├── page.js                # Daftar game dari API publik
+    │   ├── loading.js
+    │   ├── error.js
+    │   └── [id]/
+    │       ├── page.js            # Detail game dari API publik
+    │       ├── loading.js
+    │       ├── error.js
+    │       └── not-found.js
+    └── api/
+        └── koleksi/
+            ├── route.js           # GET (daftar) dan POST
+            └── [id]/
+                └── route.js       # GET (detail), PATCH, dan DELETE
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cara Menjalankan
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Pastikan **Node.js versi 20.9 atau lebih baru** sudah terpasang.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git clone <link-repository>
+cd praktikum-web-tugas4
+npm install
+npm run dev
+```
 
-## Learn More
+Buka `http://localhost:3000` di browser.
 
-To learn more about Next.js, take a look at the following resources:
+## Dokumentasi API
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Base URL: `http://localhost:3000/api/koleksi`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Method | Endpoint                    | Keterangan                  | Status Sukses | Status Gagal |
+| ------ | --------------------------- | --------------------------- | ------------- | ------------ |
+| GET    | `/api/koleksi`              | Ambil semua game            | 200           | –            |
+| GET    | `/api/koleksi?cari=valo`    | Cari berdasarkan judul      | 200           | –            |
+| GET    | `/api/koleksi?status=Tamat` | Filter berdasarkan status   | 200           | –            |
+| GET    | `/api/koleksi/:id`          | Ambil detail satu game      | 200           | 404          |
+| POST   | `/api/koleksi`              | Tambah game baru            | 201           | 400          |
+| PATCH  | `/api/koleksi/:id`          | Ubah status dan/atau rating | 200           | 400, 404     |
+| DELETE | `/api/koleksi/:id`          | Hapus game                  | 200           | 404          |
 
-## Deploy on Vercel
+### Aturan Validasi
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Field      | Aturan                                                     |
+| ---------- | ---------------------------------------------------------- |
+| `judul`    | Wajib diisi                                                |
+| `genre`    | Wajib diisi                                                |
+| `platform` | `PC`, `Mobile`, atau `Konsol` (default `PC`)               |
+| `status`   | `Wishlist`, `Dimainkan`, atau `Tamat` (default `Wishlist`) |
+| `rating`   | Bilangan bulat 1–10, atau `null`                           |
+| `gambar`   | URL yang diawali `http://` atau `https://`, atau `null`    |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Body yang bukan JSON valid juga ditolak dengan **400 Bad Request**.
+
+### Contoh Request
+
+**POST /api/koleksi**
+
+```json
+{
+  "judul": "Warframe",
+  "genre": "Shooter",
+  "platform": "PC",
+  "status": "Wishlist",
+  "gambar": "https://cdn.akamai.steamstatic.com/steam/apps/230410/header.jpg"
+}
+```
+
+Response `201 Created`:
+
+```json
+{
+  "pesan": "Game berhasil ditambahkan ke koleksi.",
+  "data": {
+    "id": 9,
+    "judul": "Warframe",
+    "genre": "Shooter",
+    "platform": "PC",
+    "status": "Wishlist",
+    "rating": null,
+    "gambar": "https://cdn.akamai.steamstatic.com/steam/apps/230410/header.jpg"
+  }
+}
+```
+
+**PATCH /api/koleksi/3**
+
+```json
+{ "status": "Dimainkan", "rating": 9 }
+```
+
+Contoh response gagal `400 Bad Request`:
+
+```json
+{
+  "pesan": "Validasi gagal.",
+  "errors": ["judul wajib diisi", "genre wajib diisi"]
+}
+```
+
+Contoh response `404 Not Found`:
+
+```json
+{ "pesan": "Game dengan ID 999 tidak ditemukan." }
+```
+
+## Catatan
+
+- Data koleksi disimpan di memori server (`globalThis`), belum memakai database. Data akan kembali ke 8 game awal setiap server di-restart.
+- Gambar sampul game diambil dari CDN Steam. Valorant dan Mobile Legends sengaja tidak diberi gambar untuk menunjukkan tampilan cadangan berupa inisial judul.
+- Seluruh endpoint telah diuji menggunakan Postman, termasuk skenario gagal (400 dan 404).
