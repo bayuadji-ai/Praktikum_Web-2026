@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Catatan Praktikum (Modul 5)
 
-## Getting Started
+Aplikasi catatan sederhana untuk praktikum **Integrasi Database (ORM & CRUD)** pada mata kuliah Praktikum Web, Universitas Pasundan. Data disimpan permanen di database PostgreSQL (Supabase) melalui Prisma ORM.
 
-First, run the development server:
+## Fitur
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Menambah, menampilkan, mengubah, dan menghapus catatan (CRUD) lewat Server Actions Next.js
+- Kategori catatan: Kuliah, Pribadi, atau Umum (nilai bawaan: Umum)
+- Validasi input di sisi server
+- Data tetap tersimpan setelah halaman di-refresh atau server di-restart
+
+## Teknologi
+
+- Next.js 16 (App Router) dan TypeScript
+- Tailwind CSS
+- Prisma ORM 6
+- Supabase (PostgreSQL)
+
+## Struktur Utama
+
+```
+prisma/schema.prisma     Model tabel Note
+src/lib/prisma.ts        Singleton Prisma Client
+src/app/actions.ts       Server Actions: getNotes, createNote, updateNote, deleteNote
+src/app/page.tsx         Antarmuka daftar dan form catatan
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Cara Menjalankan
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Pasang dependensi:
+   ```bash
+   npm install
+   ```
+2. Buat file `.env` di root proyek (lihat `.env.example`) dan isi dengan connection string dari proyek Supabase Anda.
+3. Sinkronkan skema ke database dan generate Prisma Client:
+   ```bash
+   npx prisma db push
+   ```
+4. Jalankan server pengembangan:
+   ```bash
+   npm run dev
+   ```
+5. Buka http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Variabel Lingkungan
 
-## Learn More
+```env
+DATABASE_URL="postgresql://postgres.PROJECT-REF:PASSWORD@HOST.pooler.supabase.com:6543/postgres?pgbouncer=true"
+DIRECT_URL="postgresql://postgres.PROJECT-REF:PASSWORD@HOST.pooler.supabase.com:5432/postgres"
+```
 
-To learn more about Next.js, take a look at the following resources:
+- `DATABASE_URL` memakai port 6543 (Transaction Pooler) untuk kueri aplikasi.
+- `DIRECT_URL` memakai port 5432 tanpa `?pgbouncer=true`, dipakai Prisma CLI saat `db push`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> File `.env` tidak disertakan di repositori.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Penulis
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Bayu Adji Prakoso, Praktikum Web (IF21W0508)
