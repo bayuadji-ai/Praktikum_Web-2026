@@ -1,0 +1,218 @@
+:root {
+  --warna-latar: #f3f4f6;
+  --warna-kartu: #ffffff;
+  --warna-teks: #1f2937;
+  --warna-redup: #6b7280;
+  --warna-garis: #d1d5db;
+  --warna-utama: #2563eb;
+  --warna-utama-gelap: #1d4ed8;
+  --warna-bahaya: #dc2626;
+  --warna-bahaya-gelap: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--warna-latar);
+  color: var(--warna-teks);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+}
+
+/* ===== Tata letak ===== */
+.wadah {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.kartu {
+  background: var(--warna-kartu);
+  border: 1px solid var(--warna-garis);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.baris {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* ===== Form ===== */
+.input,
+.select {
+  padding: 8px 12px;
+  border: 1px solid var(--warna-garis);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--warna-teks);
+  font: inherit;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input:focus,
+.select:focus {
+  outline: 2px solid var(--warna-utama);
+  outline-offset: 1px;
+  border-color: var(--warna-utama);
+}
+
+.tombol {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--warna-utama);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.tombol:hover:not(:disabled) {
+  background: var(--warna-utama-gelap);
+}
+
+.tombol:disabled {
+  background: var(--warna-garis);
+  color: var(--warna-redup);
+  cursor: not-allowed;
+}
+
+/* ===== Filter ===== */
+.tombol-filter {
+  padding: 6px 14px;
+  border: 1px solid var(--warna-garis);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--warna-teks);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.tombol-filter:hover {
+  background: var(--warna-latar);
+}
+
+.tombol-filter.aktif {
+  background: var(--warna-utama);
+  border-color: var(--warna-utama);
+  color: #fff;
+}
+
+/* ===== Daftar tugas ===== */
+.daftar-tugas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item-tugas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--warna-latar);
+}
+
+.item-tugas:last-child {
+  border-bottom: none;
+}
+
+.judul-tugas {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.judul-tugas.selesai,
+.selesai {
+  text-decoration: line-through;
+  color: var(--warna-redup);
+}
+
+.tombol-hapus {
+  padding: 4px 10px;
+  border: 1px solid var(--warna-bahaya);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--warna-bahaya);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.tombol-hapus:hover {
+  background: var(--warna-bahaya);
+  color: #fff;
+}
+
+/* ===== Badge prioritas ===== */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-Tinggi {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-Sedang {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-Rendah {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* ===== Pesan ===== */
+.galat {
+  margin: 0 0 12px;
+  color: var(--warna-bahaya);
+  font-size: 0.875rem;
+}
+
+.kosong {
+  padding: 24px 0;
+  text-align: center;
+  color: var(--warna-redup);
+  font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .baris {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
