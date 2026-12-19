@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import "./App.css";
 import TransaksiForm from "./components/TransaksiForm";
 import TransaksiList from "./components/TransaksiList";
+import Ringkasan from "./components/Ringkasan";
 
 const KUNCI = "keuangan-mandiri-transaksi";
 
@@ -25,6 +26,8 @@ function App() {
         <h1>Catatan Keuangan Mandiri</h1>
         <p>Spec-Driven Vibe Coding, GitHub Workflow & Vercel</p>
       </header>
+
+      <Ringkasan transaksi={transaksi} />
       <section className="kartu">
         <h2>Tambah Transaksi</h2>
         <TransaksiForm onAddTransaksi={handleAddTransaksi} />

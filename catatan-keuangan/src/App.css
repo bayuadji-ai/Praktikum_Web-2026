@@ -187,3 +187,34 @@ body {
   padding: 18px 0;
 }
 
+.ringkasan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.ringkasan-item {
+  background: #f8fafd;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.ringkasan-item span {
+  display: block;
+  font-size: 12px;
+  color: #6b7790;
+  margin-bottom: 4px;
+}
+.ringkasan-item strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.angka-masuk {
+  color: #0b7f5e;
+}
+.angka-keluar {
+  color: #c93036;
+}
+@media (max-width: 520px) {
+  .ringkasan {
+    grid-template-columns: 1fr;
+  }
+}
