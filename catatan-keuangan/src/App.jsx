@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 import TransaksiForm from "./components/TransaksiForm";
+import TransaksiList from "./components/TransaksiList";
 
 const KUNCI = "keuangan-mandiri-transaksi";
 
@@ -15,6 +16,8 @@ function App() {
   }, [transaksi]);
 
   const handleAddTransaksi = (baru) => setTransaksi([...transaksi, baru]);
+  const handleDeleteTransaksi = (id) =>
+    setTransaksi(transaksi.filter((t) => t.id !== id));
 
   return (
     <div className="wadah">
@@ -26,7 +29,13 @@ function App() {
         <h2>Tambah Transaksi</h2>
         <TransaksiForm onAddTransaksi={handleAddTransaksi} />
       </section>
-      <p>Total transaksi tersimpan: {transaksi.length}</p>
+      <section className="kartu">
+        <h2>Daftar Transaksi</h2>
+        <TransaksiList
+          transaksi={transaksi}
+          onDeleteTransaksi={handleDeleteTransaksi}
+        />
+      </section>
     </div>
   );
 }

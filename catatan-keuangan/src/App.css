@@ -3,69 +3,187 @@
 }
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f4f6;
-  color: #1f2937;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #1b2333;
+  background-color: #f3f5fa;
+  background-image: linear-gradient(#1e3a8a 200px, #f3f5fa 200px);
+  background-repeat: no-repeat;
 }
 .wadah {
-  max-width: 720px;
-  margin: 36px auto;
-  padding: 0 20px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+.header-app {
+  margin-bottom: 28px;
 }
 .header-app h1 {
-  margin: 0 0 4px;
-  color: #14532d;
-  font-size: 26px;
+  margin: 0 0 6px;
+  font-size: 30px;
+  color: #ffffff;
+  letter-spacing: -0.02em;
 }
 .header-app p {
-  margin: 0 0 20px;
-  color: #6b7280;
+  margin: 0;
+  color: #c7d5ff;
   font-size: 14px;
 }
+
 .kartu {
-  background: #fff;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  padding: 20px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 22px;
   margin-bottom: 18px;
+  box-shadow: 0 8px 24px rgba(30, 58, 138, 0.12);
 }
 .kartu h2 {
-  margin: 0 0 14px;
-  font-size: 17px;
-  color: #14532d;
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #1e3a8a;
 }
+
 .baris {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 .input,
 .select {
-  padding: 10px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  padding: 11px 13px;
+  border: 1.5px solid #d5dbea;
+  border-radius: 10px;
   font-size: 14px;
+  font-family: inherit;
+  background: #f8fafd;
+  color: #1b2333;
 }
 .input {
   flex: 1;
-  min-width: 160px;
+  min-width: 150px;
 }
-.tombol {
-  padding: 10px 16px;
-  border: none;
-  border-radius: 6px;
-  background: #14532d;
-  color: #fff;
-  font-weight: bold;
-  cursor: pointer;
-  font-size: 14px;
-}
-.tombol:disabled {
-  background: #9ca3af;
-  cursor: not-allowed;
+.input:focus,
+.select:focus {
+  outline: 3px solid rgba(37, 99, 235, 0.18);
+  border-color: #2563eb;
+  background: #ffffff;
 }
 .galat {
-  color: #dc2626;
-  font-size: 12px;
-  margin: 6px 0 0;
+  color: #d93a41;
+  font-size: 12.5px;
+  margin: 8px 0 0;
 }
+
+.tombol {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.tombol:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+.tombol:disabled {
+  background: #cbd3e6;
+  cursor: not-allowed;
+}
+
+.tombol-filter {
+  background: transparent;
+  color: #4b5a7a;
+  border: 1.5px solid #d5dbea;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+.tombol-filter:hover:not(:disabled) {
+  background: #eef2fb;
+}
+.tombol-filter.aktif {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
+.tombol-filter.aktif:hover:not(:disabled) {
+  background: #1e3a8a;
+}
+
+.daftar-transaksi {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+.item-transaksi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  background: #f8fafd;
+  border-left: 4px solid #cbd3e6;
+}
+.item-transaksi:has(.badge-Pemasukan) {
+  border-left-color: #0f9d75;
+}
+.item-transaksi:has(.badge-Pengeluaran) {
+  border-left-color: #e5484d;
+}
+.judul-transaksi {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 500;
+}
+.nominal {
+  font-weight: 700;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.item-transaksi:has(.badge-Pemasukan) .nominal {
+  color: #0b7f5e;
+}
+.item-transaksi:has(.badge-Pengeluaran) .nominal {
+  color: #c93036;
+}
+
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-Pemasukan {
+  background: #d9f5ea;
+  color: #0b7f5e;
+}
+.badge-Pengeluaran {
+  background: #fde3e4;
+  color: #c93036;
+}
+
+.tombol-hapus {
+  background: #fdecec;
+  color: #c93036;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+}
+.tombol-hapus:hover {
+  background: #fbd5d7;
+}
+
+.kosong {
+  text-align: center;
+  color: #6b7790;
+  padding: 18px 0;
+}
+
