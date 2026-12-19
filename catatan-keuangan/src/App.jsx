@@ -23,7 +23,11 @@ function App() {
   return (
     <div className="wadah">
       <header className="header-app">
+<<<<<<< HEAD
         <h1>Buku Kas Mandiri</h1>
+=======
+        <h1>Catatan Keuangan Pribadi</h1>
+>>>>>>> 9805cf6a9004301c7b5c4d2611c599ec98af733b
         <p>Spec-Driven Vibe Coding, GitHub Workflow & Vercel</p>
       </header>
 
