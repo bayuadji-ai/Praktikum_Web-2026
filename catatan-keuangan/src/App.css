@@ -218,3 +218,35 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.judul-transaksi {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 520px) {
+  .wadah {
+    padding: 28px 14px 48px;
+  }
+  .header-app h1 {
+    font-size: 24px;
+  }
+  .kartu {
+    padding: 16px;
+  }
+  .input,
+  .select,
+  .tombol:not(.tombol-filter) {
+    flex: 1 1 100%;
+  }
+  .item-transaksi {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .judul-transaksi {
+    flex: 1 1 100%;
+  }
+  .nominal {
+    margin-left: auto;
+  }
+}
